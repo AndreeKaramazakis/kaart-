@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Woning + Orthodoxe Kaart NL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<style>
+  #map { height: 100vh; }
+  .legend {
+    background: white;
+    padding: 10px;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<script>
+
+// =======================
+// MAP START
+// =======================
+var map = L.map('map').setView([52.05, 4.6], 7);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap'
+}).addTo(map);
+
+// =======================
+// REGIO FUNCTION
+// =======================
+function addRegion(lat, lng, name, url, color, info) {
+    var marker = L.circleMarker([lat, lng], {
+        color: color,
+        radius: 9,
+        fillOpacity: 0.7
+    }).addTo(map);
+
+    marker.bindPopup(
+        "<b>" + name + "</b><br>" +
+        info + "<br><br>" +
+        "<a href='" + url + "' target='_blank'>Website</a>"
+    );
+}
+
+// =======================
+// KERK FUNCTION
+// =======================
+function addChurch(lat, lng, name, city) {
+    var marker = L.marker([lat, lng]).addTo(map);
+    marker.bindPopup("<b>✝️ " + name + "</b><br>" + city);
+}
+
+// =======================
+// 🏠 WONINGREGIO'S NEDERLAND
+// =======================
+addRegion(51.92, 4.48, "Rijnmond", "https://woonnet-rijnmond.nl", "green", "Rotterdam regio");
+addRegion(52.08, 4.30, "Haaglanden", "https://woonnet-haaglanden.nl", "green", "Den Haag regio");
+addRegion(52.09, 5.12, "Utrecht", "https://utrecht.mijndak.nl", "green", "Goede balans");
+addRegion(52.21, 5.39, "Eemvallei", "https://eemvallei.mijndak.nl", "green", "Minder druk");
+addRegion(52.37, 4.90, "Amsterdam", "https://amsterdam.mijndak.nl", "red", "Zeer lange wachttijd");
+addRegion(52.37, 5.22, "Almere", "https://woningnet-almere.nl", "orange", "Veel vraag");
+addRegion(52.30, 5.15, "Gooi & Vecht", "https://gooienvecht.mijndak.nl", "orange", "Populair");
+
+// =======================
+// 🟡 BRABANT
+// =======================
+addRegion(51.44, 5.48, "Eindhoven", "https://www.woninginzicht.nl", "orange", "Brabant regio");
+addRegion(51.56, 5.09, "Tilburg", "https://www.woninginzicht.nl", "orange", "Brabant regio");
+addRegion(51.59, 4.78, "Breda", "https://www.klikvoorwonen.nl", "orange", "Brabant regio");
+
+// =======================
+// 🟡 LIMBURG
+// =======================
+addRegion(50.85, 5.69, "Maastricht", "https://www.thuisinlimburg.nl", "orange", "Limburg");
+addRegion(51.25, 5.99, "Roermond", "https://www.thuisinlimburg.nl", "orange", "Limburg");
+
+// =======================
+// 🟡 GELDERLAND
+// =======================
+addRegion(51.98, 5.91, "Arnhem", "https://www.entree.nu", "orange", "Gelderland");
+addRegion(51.84, 5.85, "Nijmegen", "https://www.entree.nu", "orange", "Gelderland");
+
+// =======================
+// 🔵 NOORD-NL
+// =======================
+addRegion(53.22, 6.57, "Groningen", "https://groningen.mijndak.nl", "blue", "Veel kans");
+addRegion(53.35, 6.70, "Boven Groningen", "https://bovengroningen.mijndak.nl", "blue", "Beste kans maar ver");
+
+// =======================
+// ✝️ ORTHODOXE KERKEN NL
+// =======================
+addChurch(51.91, 4.47, "Heilige Nikolaos", "Rotterdam");
+addChurch(52.08, 4.31, "Drie-eenheid", "Den Haag");
+addChurch(52.37, 4.88, "Heilige Nikolaos", "Amsterdam");
+addChurch(52.10, 5.12, "Gregorios Palamas", "Utrecht");
+addChurch(51.44, 5.48, "Heilige Nektarios", "Eindhoven");
+
+// =======================
+// ✝️ GRENSREGIO KERKEN (BE + DE)
+// =======================
+
+// België
+addChurch(50.85, 4.35, "Grieks-orthodox Brussel", "Brussel");
+addChurch(51.22, 4.40, "Orthodox Antwerpen", "Antwerpen");
+addChurch(51.05, 3.73, "Orthodox Gent", "Gent");
+
+// Duitsland (NRW)
+addChurch(50.78, 6.08, "Orthodox Aken", "Aken");
+addChurch(50.94, 6.96, "Grieks-orthodox Keulen", "Keulen");
+addChurch(51.23, 6.78, "Orthodox Düsseldorf", "Düsseldorf");
+
+// =======================
+// LEGEND
+// =======================
+var legend = L.control({position: 'bottomright'});
+
+legend.onAdd = function () {
+    var div = L.DomUtil.create('div', 'legend');
+    div.innerHTML += "<b>Legenda</b><br>";
+    div.innerHTML += "🟢 Beste kans<br>";
+    div.innerHTML += "🟠 Gemiddeld<br>";
+    div.innerHTML += "🔴 Moeilijk<br>";
+    div.innerHTML += "🔵 Ver weg maar kansrijk<br><br>";
+    div.innerHTML += "✝️ Orthodoxe kerk";
+    return div;
+};
+
+legend.addTo(map);
+
+</script>
+
+</body>
+</html>
